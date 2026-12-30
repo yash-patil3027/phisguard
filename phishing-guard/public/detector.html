@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detector — Phishing Guard</title>
+<meta name="description" content="Check a suspicious link or email for phishing warning signs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-bar">
+    <a href="/" class="brand">
+      <svg class="hook-icon" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M9 3v9a5 5 0 1 0 10 0" stroke="#f2a531" stroke-width="2.5" stroke-linecap="round"/><circle cx="9" cy="3" r="2" fill="#f2a531"/></svg>
+      Phishing Guard
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/detector.html" aria-current="page">Detector</a></li>
+      <li><a href="/protect.html">Protect Yourself</a></li>
+      <li><a href="/awareness.html">Awareness Tips</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section style="padding-top:48px">
+  <div class="container">
+    <span class="eyebrow">The Detector</span>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Check before you click.</h1>
+    <p style="max-width:60ch">Paste a link or the text of a suspicious email below. The scan runs local pattern checks instantly, and cross-references live threat feeds when the site owner has configured API keys.</p>
+
+    <div class="detector-tabs" role="tablist">
+      <button class="tab-btn active" data-target="url-panel" role="tab" aria-selected="true">Check a link</button>
+      <button class="tab-btn" data-target="email-panel" role="tab" aria-selected="false">Check an email</button>
+    </div>
+
+    <div class="tab-panel active" id="url-panel" role="tabpanel">
+      <div class="sign-panel" style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:28px;align-items:start">
+        <div>
+          <div class="field">
+            <label for="url-input">Paste the link</label>
+            <input type="url" id="url-input" placeholder="https://example.com/verify-account">
+          </div>
+          <button class="btn btn-primary" id="check-url-btn" type="button">Scan link</button>
+          <div id="url-result"></div>
+        </div>
+        <div class="hook-meter">
+          <svg id="url-meter" viewBox="0 0 260 170"></svg>
+          <div class="reading">--</div>
+          <div class="reading-label">Risk Reading</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="email-panel" role="tabpanel">
+      <div class="sign-panel" style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:28px;align-items:start">
+        <div>
+          <div class="field">
+            <label for="email-from">From address (optional)</label>
+            <input type="text" id="email-from" placeholder='"PayPal Support" <support@paypa1-secure.com>'>
+          </div>
+          <div class="field">
+            <label for="email-replyto">Reply-To address (optional)</label>
+            <input type="text" id="email-replyto" placeholder="reply@different-domain.com">
+          </div>
+          <div class="field">
+            <label for="email-input">Email body text</label>
+            <textarea id="email-input" placeholder="Paste the full text of the email here…"></textarea>
+          </div>
+          <button class="btn btn-primary" id="check-email-btn" type="button">Scan email</button>
+          <div id="email-result"></div>
+        </div>
+        <div class="hook-meter">
+          <svg id="email-meter" viewBox="0 0 260 170"></svg>
+          <div class="reading">--</div>
+          <div class="reading-label">Risk Reading</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer" style="margin-top:28px">
+      Nothing you paste here is used for anything beyond generating this report; see the project README for exactly what the server does with each request. This is a heuristic indicator, not a certified verdict — always cross-check anything that requests money, credentials, or personal information.
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Phishing Guard</strong> — a community safety tool.</p>
+  </div>
+</footer>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
